@@ -1,4 +1,9 @@
 receivers:
+  filelog:
+    include: [/var/log/app/*.log]
+    start_at: beginning
+    resource:
+      service.name: payments-app
   otlp:
     protocols:
       grpc:
@@ -66,7 +71,7 @@ service:
       exporters: [otlp_http/metrics]
       #exporters: [otlp_http/metrics,debug/metrics]
     logs:
-      receivers: [otlp]
+      receivers: [otlp, filelog]
       processors: [batch]
       exporters: [otlp_http/logs]
       #exporters: [otlp_http/logs,debug/logs]
